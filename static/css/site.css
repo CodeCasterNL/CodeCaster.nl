@@ -23,7 +23,7 @@
 body {
   box-sizing: border-box;
   inline-size: 100%;
-  max-inline-size: 128rem;
+  max-inline-size: 72rem;
   min-block-size: 100vh;
   min-block-size: 100svh;
   display: flex;
@@ -135,6 +135,15 @@ h1 {
 .prose img {
   max-inline-size: 100%;
   block-size: auto;
+}
+
+.prose table {
+  border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
 }
 
 .prose pre {
