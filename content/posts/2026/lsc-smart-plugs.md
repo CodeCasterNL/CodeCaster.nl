@@ -8,6 +8,8 @@ tags: [ESPHome, Smart Home]
 
 Bought a [€ 6,49 plug at the Action](https://www.action.com/nl-nl/p/3202087/lsc-smart-connect-slimme-stekker/), flashed it with ESPHome. They're € 4,99 this week, might buy some more.
 
+<!--more-->
+
 ![The box](../../../images/2026/lsc-smart-plugs/product-info-box.webp) ![The plug](../../../images/2026/lsc-smart-plugs/product-info-plug.webp)
 
 This 3202087 v2 is not exploitable through tuya-cloudcutter, so it can only be physically flashed. Heat up the soldering iron... Opening it up doesn't take much effort. It's a BK7238 chip.

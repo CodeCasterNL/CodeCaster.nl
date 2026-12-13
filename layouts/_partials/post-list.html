@@ -5,7 +5,12 @@
     <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time>
     {{ end }}
     <a class="post-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Description }}
+    <p class="post-description">{{ . }}</p>
+    {{ end }}
+    {{ with .Summary }}
+    <div class="prose">{{ . }}</div>
+    {{ end }}
   </li>
   {{ end }}
 </ul>

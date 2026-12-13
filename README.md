@@ -22,6 +22,8 @@ hugo new content posts/my-post.md
 
 Write the post in Markdown and set `draft: false` when it is ready to publish. The home and about pages live in `content/_index.md` and `content/about.md`.
 
+Put `<!--more-->` on its own line between paragraphs to end the excerpt shown in post lists and RSS feeds. The post page shows the whole body. Without the marker, Hugo generates an excerpt from the start of the post.
+
 For browser editing, sign in to [Pages CMS](https://app.pagescms.org/) with GitHub after pushing the repository. Follow its [quick start](https://pagescms.org/docs/quick-start/) to grant the app access to this repository, then open the `main` branch. The `.pages.yml` file configures posts, the home and about pages, and media uploads. Pages CMS saves your edits as Git commits.
 
 ## Publish

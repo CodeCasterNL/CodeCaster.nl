@@ -6,7 +6,11 @@ description: Recycling is an art.
 tags: [Home Network, Proxmox]
 ---
 
-In this post I'll show my home network setup, or at least the host side of things. A brief list of machines:
+In this post I'll show my home network setup, or at least the host side of things.
+
+<!--more-->
+
+A brief list of machines:
 
 | Name      | Task                            | Brand & Type                  | Specs
 |-----------|---------------------------------|-------------------------------|-------
