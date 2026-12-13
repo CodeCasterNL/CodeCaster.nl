@@ -4,6 +4,7 @@ const images = [...document.querySelectorAll("main img[src]")]
 
 if (images.length > 0 && typeof lightbox.showModal === "function") {
   const enlargedImage = new Image();
+  const originalLink = document.createElement("a");
   const title = lightbox.querySelector(".image-lightbox-title");
   const closeButton = lightbox.querySelector(".image-lightbox-close");
   const navigation = lightbox.querySelector(".image-lightbox-navigation");
@@ -11,7 +12,12 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
   const viewport = window.visualViewport;
   let currentIndex = 0;
   enlargedImage.draggable = false;
-  closeButton.after(enlargedImage);
+  originalLink.className = "image-lightbox-original";
+  originalLink.target = "_blank";
+  originalLink.rel = "noopener";
+  originalLink.draggable = false;
+  originalLink.append(enlargedImage);
+  closeButton.after(originalLink);
 
   function fitToViewport() {
     if (viewport?.scale === 1) {
@@ -24,6 +30,10 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
     const image = images[currentIndex];
     enlargedImage.alt = image.alt;
     enlargedImage.src = image.currentSrc || image.src;
+    originalLink.href = image.src;
+    originalLink.setAttribute("aria-label", image.alt
+      ? `Open original image in a new tab (${image.alt})`
+      : "Open original image in a new tab");
     title.textContent = image.alt;
     title.hidden = !image.alt.trim();
     position.textContent = `${currentIndex + 1} of ${images.length}`;
@@ -49,6 +59,7 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
 
   if (images.length > 1) {
     let swipeStart = null;
+    let swiped = false;
 
     navigation.hidden = false;
     navigation.querySelector(".image-lightbox-previous").addEventListener("click", () => showImage(currentIndex - 1));
@@ -62,6 +73,7 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
     });
 
     enlargedImage.addEventListener("pointerdown", (event) => {
+      swiped = false;
       if (event.pointerType !== "touch") return;
 
       swipeStart = event.isPrimary
@@ -81,7 +93,12 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
       swipeStart = null;
       if (Math.abs(horizontalDistance) < 40 || Math.abs(horizontalDistance) <= Math.abs(verticalDistance)) return;
 
+      swiped = true;
       showImage(currentIndex + (horizontalDistance < 0 ? 1 : -1));
+    });
+
+    originalLink.addEventListener("click", (event) => {
+      if (swiped && event.detail > 0) event.preventDefault();
     });
   }
 
