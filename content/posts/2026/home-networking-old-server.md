@@ -16,10 +16,10 @@ It has been a file server, a print server, a Team Foundation Server and SQL Serv
 
 ![One of the 2012 pictures of the HP N40L. Look how cute and tiny it seems. It isn't. It's heavy and bulky.](../../../images/2026/home-networking-old-server/nas-harddisk-640.jpg)
 
-It's got an onboard, bootable USB port and a DVD drive to install server software. Luckily you can unplug the DVD drive and connect some writable storage to its wiring, while installing the OS from USB, for which it's got plenty ports. User Defiance donated a JEDEC bootdisk of 64 GB (thanks!), so now I don't have to wait ages anymore until the USB stick gets written to during installation or read from during boot:
+It's got an onboard, bootable USB port and a DVD drive to install server software. Luckily you can unplug the DVD drive and connect some writable storage to its wiring, while installing the OS from USB, for which it's got plenty ports. User Defiance donated a SlimSATA bootdisk of 64 GB (thanks!), so now I don't have to wait ages anymore until the USB stick gets written to during installation or read from during boot:
 
 ![Opened up, showing DVD drive SATA cables](../../../images/2026/home-networking-old-server/hpn40l-open-no-bootdisk.jpg) 
-![HP N40L with JEDEC bootdisk](../../../images/2026/home-networking-old-server/hpn40l-jedec-bootdisk.jpg)
+![HP N40L with SlimSATA bootdisk](../../../images/2026/home-networking-old-server/hpn40l-jedec-mo-297-bootdisk.jpg)
 
 Right now, it's got Wake-On-Lan enabled and is powered off by default. I intend to use it as a boot-backup-shutdown machine where other servers can dump their data.
 
