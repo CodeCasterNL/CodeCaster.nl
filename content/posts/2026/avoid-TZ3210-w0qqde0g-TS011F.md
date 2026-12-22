@@ -2,7 +2,7 @@
 title: 'Avoid these Zigbee smart plugs: Haozee TZ3210'
 date: '2026-12-20T08:46:45+01:00'
 draft: false
-description: I should have read the reviews, and you should too.
+description: "I should have read the reviews, and you should too. Or: the plugs don't work."
 tags: [Smart Home]
 ---
 
